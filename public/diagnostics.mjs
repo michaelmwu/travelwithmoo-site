@@ -30,7 +30,9 @@ async function startDiagnostics() {
     status.hidden = !choice.disabled;
     status.textContent = blocked
       ? 'Diagnostics are off because Global Privacy Control is enabled.'
-      : 'Diagnostics are off because this browser blocks preference storage.';
+      : storageFailed
+        ? 'Diagnostics are off because this browser blocks preference storage.'
+        : '';
 
     if (!allowed) {
       controller?.abort();

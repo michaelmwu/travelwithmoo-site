@@ -65,7 +65,7 @@ async function loadPage(t, {dsn, savedChoice, gpc = false, storageThrows = false
   await import(`../public/diagnostics.mjs?case=${crypto.randomUUID()}`);
   await setImmediate();
   return {
-    choice, settings, reports,
+    choice, settings, status, reports,
     choose(checked) {
       choice.checked = checked;
       choice.dispatchEvent(new Event('change'));
@@ -101,6 +101,7 @@ test('opt-in sends fixed categories only, explicit decline and withdrawal stop r
   assert.equal(page.reports.length, 0);
 
   page.choose(true);
+  assert.equal(page.status.textContent, '');
   page.failure('error');
   page.failure('error');
   assert.equal(page.reports.length, 1);
@@ -132,6 +133,7 @@ test('Global Privacy Control overrides saved consent', async t => {
   const page = await loadPage(t, {dsn, gpc: true, savedChoice: 'allow'});
   page.failure('unhandledrejection');
   assert.equal(page.choice.disabled, true);
+  assert.match(page.status.textContent, /Global Privacy Control/);
   assert.equal(page.choice.checked, false);
   assert.deepEqual(page.reports, []);
 });
