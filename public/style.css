@@ -79,6 +79,9 @@ h3 { font-size: 1.25rem; }
 .properties img { margin-bottom: .875rem; }
 .properties p { margin-top: .3rem; }
 .footer { border-top: 1px solid var(--rule); font-size: .925rem; }
+.diagnostics { flex-basis: 100%; }
+.diagnostics label { color: #14253d; font-weight: 600; }
+.diagnostics input { margin-inline: 0 .25rem; }
 
 @media (max-width: 45rem) {
   .properties { grid-template-columns: 1fr; }
