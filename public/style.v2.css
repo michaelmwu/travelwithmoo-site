@@ -37,12 +37,15 @@ nav { font-size: .925rem; }
 }
 h1, h2, h3, .brand { font-family: "Space Grotesk", Inter, system-ui, sans-serif; }
 h1 {
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  display: flex;
+  align-items: center;
+  gap: .22em;
+  font-size: clamp(1rem, 7vw, 5rem);
   line-height: 1.03;
   letter-spacing: -.05em;
 }
-h1 .brand-logo { margin-bottom: .5rem; }
-h1 span { color: var(--accent); }
+h1 .brand-logo { flex: none; width: 1.2em; height: 1.2em; margin: 0; }
+.title-period { color: var(--accent); }
 .intro p { max-width: 38rem; margin-top: 1rem; font-size: 1.125rem; }
 section { margin-block: 2.25rem; }
 h2 { margin-bottom: 1rem; font-size: 1.4rem; }
