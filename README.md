@@ -8,6 +8,10 @@ The `travelwithmoo-site` Pages project is connected to this GitHub repository.
 Cloudflare deploys `public/` automatically on every push to `main`, including
 pull request merges. The static site requires no build command.
 
+Check production builds in the Pages project's Deployments tab. Manage the
+repository connection under Settings → Build → Git repository. Automatic
+preview builds are disabled.
+
 Manage the apex domain through the Pages project's Custom domains settings.
 
 ## Optional error diagnostics
