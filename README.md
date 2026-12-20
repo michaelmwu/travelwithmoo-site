@@ -4,12 +4,9 @@ A static directory for travelwithmoo.com. The site uses plain HTML and CSS in `p
 
 ## Cloudflare Pages
 
-The `travelwithmoo` Pages project uses Direct Upload with `main` as its production branch.
-From this checkout, deploy with an authenticated Wrangler CLI:
-
-```sh
-wrangler pages deploy public --project-name travelwithmoo --branch main
-```
+The `travelwithmoo-site` Pages project is connected to this GitHub repository.
+Cloudflare deploys `public/` automatically on every push to `main`, including
+pull request merges. The static site requires no build command.
 
 Manage the apex domain through the Pages project's Custom domains settings.
 
@@ -19,14 +16,15 @@ The site has no server runtime. `SENTRY_DSN` is unused. To enable browser
 diagnostics, provision the `travelwithmoo-site` project on Moo Sentry and
 supply its public client DSN as `PUBLIC_SENTRY_DSN` through the scoped
 deployment environment. Allow the website origin in Sentry and configure
-ingestion to omit client IP addresses. The deployment script publishes the
-public client configuration in the static output.
+ingestion to omit client IP addresses. For a manual deployment, the script
+uses authenticated Wrangler to publish the public client configuration in
+the static output.
 
 ```sh
 node scripts/deploy.mjs
 ```
 
-Both the regular static upload and the script with no configured DSN leave
+Automatic deployments and manual deployments with no configured DSN leave
 diagnostics disabled. For a Pages preview, pass the preview branch as the
 script's first argument. Configure a preview origin separately if testing live
 ingestion from it.
