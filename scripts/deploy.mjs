@@ -18,7 +18,7 @@ try {
     await writeFile(join(assets, 'diagnostics-config.json'), JSON.stringify({publicSentryDsn}));
   }
   const result = spawnSync('wrangler', [
-    'pages', 'deploy', assets, '--project-name', 'travelwithmoo',
+    'pages', 'deploy', assets, '--project-name', 'travelwithmoo-site',
     '--branch', process.argv[2] ?? 'main',
   ], {stdio: 'inherit', env: {...process.env, PUBLIC_SENTRY_DSN: undefined}});
   if (result.error) console.error('Could not start Wrangler.');
